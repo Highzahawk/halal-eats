@@ -1,6 +1,8 @@
 // src/app/layout.tsx
 import type { Metadata } from "next";
 import "./globals.css";
+import { AuthProvider } from "@/contexts/AuthContext";
+import Navigation from "@/components/Navigation";
 
 export const metadata: Metadata = {
   title: "Halal Eats",
@@ -15,7 +17,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <main className="container mx-auto p-4">{children}</main>
+        <AuthProvider>
+          <Navigation />
+          <main className="container mx-auto p-4">{children}</main>
+        </AuthProvider>
       </body>
     </html>
   );
